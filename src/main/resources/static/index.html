@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIO BOTTLE – Scan. Plant. Save the Planet.</title>
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Real-time Camera QR Code Scanner CDN -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <!-- Google 3D/AR Model Viewer CDN -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <header class="main-header glassmorphic">
+        <div class="logo">
+            <span class="material-symbols-outlined logo-icon">eco</span>
+            <div class="logo-text">
+                <h1>BIO BOTTLE</h1>
+                <span>Scan. Plant. Save the Planet.</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#home" class="active nav-item" data-page="home">Home</a>
+            <a href="#about" class="nav-item" data-page="home" onclick="scrollToSection('about')">About</a>
+            <a href="#how-it-works" class="nav-item" data-page="home" onclick="scrollToSection('how-it-works')">How It Works</a>
+            <a href="#impact" class="nav-item" data-page="home" onclick="scrollToSection('impact')">Impact</a>
+            <a href="#rewards" class="nav-item auth-required" data-page="rewards">Rewards</a>
+            <a href="#leaderboard" class="nav-item auth-required" data-page="leaderboard">Leaderboard</a>
+            <a href="#dashboard" class="nav-item auth-required" data-page="user-dashboard">Dashboard</a>
+            <a href="#admin" class="nav-item admin-only" data-page="admin-dashboard">Admin</a>
+        </nav>
+        <div class="header-actions">
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Theme">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+            
+            <!-- User Status / Login Button -->
+            <div id="auth-status-container">
+                <button id="nav-login-btn" class="btn btn-outline" onclick="navigateTo('login-register')">Login</button>
+            </div>
+            
+            <button id="nav-scan-btn" class="btn btn-primary btn-scan">
+                <span class="material-symbols-outlined">qr_code_scanner</span>
+                <span>Scan QR</span>
+            </button>
+        </div>
+        
+        <button class="mobile-menu-toggle">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </header>
+
+    <!-- App Main Container for Page Switching -->
+    <main id="app-container">
+
+        <!-- PAGE 1: HOME PAGE -->
+        <section id="page-home" class="app-page active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <span class="badge">Eco-friendly Initiative</span>
+                    <h2 class="hero-title">Scan. Plant. <br><span class="green-gradient">Save the Planet.</span></h2>
+                    <p class="hero-subtext">Bio Bottle is a biodegradable bottle with seeds at the bottom. After use, plant it and grow a better tomorrow.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-scan-trigger">
+                            <span class="material-symbols-outlined">qr_code_scanner</span>
+                            <span>Scan Your Bottle</span>
+                        </button>
+                        <button class="btn btn-outline" onclick="scrollToSection('about')">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="bottle-glow-effect"></div>
+                    <!-- Generative-style eco bottle mock -->
+                    <div class="hero-bottle-container">
+                        <div class="leaves-particles">
+                            <div class="leaf leaf-1">🍃</div>
+                            <div class="leaf leaf-2">🍂</div>
+                            <div class="leaf leaf-3">🌿</div>
+                            <div class="leaf leaf-4">🍁</div>
+                        </div>
+                        <img id="hero-bottle-img" src="assets/bio_bottle_hero.png" alt="Bio Bottle with seeds" class="parallax-element">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Bio Bottle Section -->
+            <div id="about" class="section-container why-bio-bottle">
+                <h3 class="section-title">Why Bio Bottle?</h3>
+                <div class="cards-grid">
+                    <div class="glass-card hover-glow">
+                        <div class="card-icon-wrapper">
+                            <span class="material-symbols-outlined card-icon">recycling</span>
+                        </div>
+                        <h4>100% Biodegradable</h4>
+                        <p>Made from organic natural materials that break down completely in soil within weeks, leaving zero toxic residue.</p>
+                    </div>
+                    <div class="glass-card hover-glow">
+                        <div class="card-icon-wrapper">
+                            <span class="material-symbols-outlined card-icon">nest_eco_glove</span>
+                        </div>
+                        <h4>Plantable</h4>
+                        <p>Contains selected native tree or herb seeds at the bottom of the bottle ready to germinate when planted.</p>
+                    </div>
+                    <div class="glass-card hover-glow">
+                        <div class="card-icon-wrapper">
+                            <span class="material-symbols-outlined card-icon">qr_code_2</span>
+                        </div>
+                        <h4>QR Enabled</h4>
+                        <p>Scan the unique QR code on the bottle to discover species details, log planting coordinates, and earn eco rewards.</p>
+                    </div>
+                    <div class="glass-card hover-glow">
+                        <div class="card-icon-wrapper">
+                            <span class="material-symbols-outlined card-icon">public</span>
+                        </div>
+                        <h4>Eco Impact</h4>
+                        <p>Helps remove plastic waste from landfills and actively contributes to local reforestation and tree-planting efforts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Counter Section -->
+            <div id="impact" class="section-container impact-stats glassmorphic">
+                <h3 class="section-title text-center">Our Impact So Far</h3>
+                <div class="counters-row">
+                    <div class="counter-item">
+                        <span class="material-symbols-outlined counter-icon">barcode_scanner</span>
+                        <div class="counter-value" data-target="12345">0</div>
+                        <p class="counter-label">Bottles Scanned</p>
+                    </div>
+                    <div class="counter-item">
+                        <span class="material-symbols-outlined counter-icon">nature_people</span>
+                        <div class="counter-value" data-target="8765">0</div>
+                        <p class="counter-label">Plants Grown</p>
+                    </div>
+                    <div class="counter-item">
+                        <span class="material-symbols-outlined counter-icon">delete_sweep</span>
+                        <div class="counter-value" data-target="256">0</div>
+                        <p class="counter-label">Plastic Saved (KG)</p>
+                    </div>
+                    <div class="counter-item">
+                        <span class="material-symbols-outlined counter-icon">mood</span>
+                        <div class="counter-value" data-target="3210">0</div>
+                        <p class="counter-label">Happy Users</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action Section -->
+            <div class="cta-section">
+                <div class="cta-content glassmorphic">
+                    <div class="cta-left">
+                        <img src="assets/cta_earth.png" alt="Eco Earth" class="cta-image">
+                    </div>
+                    <div class="cta-right">
+                        <h3>Be a Part of the Change</h3>
+                        <p>Scan your Bio Bottle QR code and start your green journey today! Watch your plant grow, track carbon offset, and unlock rewards.</p>
+                        <button class="btn btn-primary btn-scan-trigger">
+                            <span class="material-symbols-outlined">qr_code_scanner</span>
+                            <span>Scan QR Now</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: LOGIN / REGISTER -->
+        <section id="page-login-register" class="app-page">
+            <div class="split-layout">
+                <div class="split-side visual-side" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('assets/nature_bg.jpg');">
+                    <div class="visual-content">
+                        <h3>Join the Green Revolution</h3>
+                        <p>Every bottle planted brings us closer to a cleaner, greener earth.</p>
+                        <div class="testimonial-bubble glassmorphic">
+                            <p>"Planting my first Bio Bottle was so simple, and seeing my Neem sprout is incredibly rewarding!"</p>
+                            <span>- Rajesh K., Active Planter</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="split-side form-side glassmorphic">
+                    <!-- Login Form Block -->
+                    <div id="login-form-container" class="auth-form-block active">
+                        <h2>Welcome Back!</h2>
+                        <p>Login to continue your green journey.</p>
+                        
+                        <form id="login-form" onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label for="login-email">Email Address</label>
+                                <div class="input-wrapper">
+                                    <span class="material-symbols-outlined input-icon">mail</span>
+                                    <input type="email" id="login-email" placeholder="Enter your email" required autocomplete="username">
+                                </div>
+                                <span class="error-msg" id="login-email-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="login-password">Password</label>
+                                    <a href="#" class="form-link">Forgot Password?</a>
+                                </div>
+                                <div class="input-wrapper">
+                                    <span class="material-symbols-outlined input-icon">lock</span>
+                                    <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+                                </div>
+                                <span class="error-msg" id="login-password-error"></span>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block">Login</button>
+                        </form>
+                        
+                        <div class="auth-divider"><span>OR</span></div>
+                        <p class="auth-toggle-text">Don't have an account? <a href="#" id="show-register-btn">Register Now</a></p>
+                    </div>
+
+                    <!-- Register Form Block -->
+                    <div id="register-form-container" class="auth-form-block">
+                        <h2>Create Account</h2>
+                        <p>Join the green revolution today.</p>
+                        
+                        <form id="register-form" onsubmit="handleRegister(event)">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <div class="input-wrapper">
+                                    <span class="material-symbols-outlined input-icon">person</span>
+                                    <input type="text" id="register-name" placeholder="Enter your full name" required>
+                                </div>
+                                <span class="error-msg" id="register-name-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email Address</label>
+                                <div class="input-wrapper">
+                                    <span class="material-symbols-outlined input-icon">mail</span>
+                                    <input type="email" id="register-email" placeholder="Enter your email" required autocomplete="username">
+                                </div>
+                                <span class="error-msg" id="register-email-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-mobile">Mobile Number</label>
+                                <div class="input-wrapper">
+                                    <span class="material-symbols-outlined input-icon">phone</span>
+                                    <input type="tel" id="register-mobile" placeholder="Enter mobile number">
+                                </div>
+                                <span class="error-msg" id="register-mobile-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <div class="input-wrapper">
+                                    <span class="material-symbols-outlined input-icon">lock</span>
+                                    <input type="password" id="register-password" placeholder="Minimum 6 characters" required autocomplete="new-password">
+                                </div>
+                                <span class="error-msg" id="register-password-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-confirm-password">Confirm Password</label>
+                                <div class="input-wrapper">
+                                    <span class="material-symbols-outlined input-icon">lock_reset</span>
+                                    <input type="password" id="register-confirm-password" placeholder="Re-enter password" required autocomplete="new-password">
+                                </div>
+                                <span class="error-msg" id="register-confirm-password-error"></span>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="register-terms" required>
+                                <label for="register-terms">I agree to the <a href="#" class="form-link">Terms & Conditions</a></label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block">Register</button>
+                        </form>
+                        
+                        <p class="auth-toggle-text">Already have an account? <a href="#" id="show-login-btn">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: PLANT INFORMATION PAGE -->
+        <section id="page-plant-info" class="app-page">
+            <div class="plant-details-container glassmorphic">
+                <div class="plant-header-row">
+                    <span class="back-link" onclick="navigateTo('home')">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Back to Home
+                    </span>
+                    <h2>Scan Successful!</h2>
+                </div>
+                
+                <div class="plant-info-grid">
+                    <!-- Left: Bottle Seed Info -->
+                    <div class="plant-visual-card">
+                        <div class="plant-card-tag">Interactive 3D/AR Model</div>
+                        <model-viewer id="plant-3d-model" src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/SunFlower/glTF-Binary/SunFlower.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls shadow-intensity="1" style="width: 100%; height: 350px; background-color: var(--bg-surface); border-radius: 12px;"></model-viewer>
+                        <div class="seed-label">
+                            <span class="material-symbols-outlined">ar_on_camera</span>
+                            <span>Tap for AR Mode</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Info Panel -->
+                    <div class="plant-content-panel">
+                        <span class="badge" id="plant-type-badge">Plant Type</span>
+                        <h3 id="plant-name-heading">Neem Tree</h3>
+                        <p id="plant-description-text" class="plant-description">Neem is a fast-growing tree known for its medicinal properties and air-purifying qualities.</p>
+                        
+                        <div class="plant-meta-grid">
+                            <div class="meta-item">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                                <div>
+                                    <h5>Growth Time</h5>
+                                    <p id="plant-growth-time">4 - 6 Months</p>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="material-symbols-outlined">water_drop</span>
+                                <div>
+                                    <h5>Water Need</h5>
+                                    <p id="plant-water-need">Moderate</p>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="material-symbols-outlined">sunny</span>
+                                <div>
+                                    <h5>Sunlight</h5>
+                                    <p id="plant-sunlight">Full Sunlight</p>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="material-symbols-outlined">compost</span>
+                                <div>
+                                    <h5>Best Season</h5>
+                                    <p id="plant-season">All Season</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="instructions-card">
+                            <h4>Planting Instructions</h4>
+                            <ol class="planting-steps">
+                                <li>Plant the entire bottle in soil.</li>
+                                <li>Keep the bottle fully covered.</li>
+                                <li>Water daily and keep the soil moist.</li>
+                                <li>Watch it grow into a strong plant.</li>
+                            </ol>
+                        </div>
+                        
+                        <button id="ar-link-btn" class="btn btn-primary btn-block btn-lg" style="display: none; background-color: var(--secondary); border: none; margin-bottom: 16px;">
+                            <span class="material-symbols-outlined">view_in_ar</span>
+                            <span>Launch WebAR Experience</span>
+                        </button>
+
+                        <button id="planted-btn" class="btn btn-primary btn-block btn-lg">
+                            <span class="material-symbols-outlined">volunteer_activism</span>
+                            <span>I Planted My Bottle</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: UPLOAD PROOF PAGE -->
+        <section id="page-upload-proof" class="app-page">
+            <div class="upload-proof-container glassmorphic">
+                <div class="plant-header-row">
+                    <span class="back-link" onclick="navigateTo('plant-info')">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Back to Info
+                    </span>
+                    <h2>Great! You Planted Your Bio Bottle 🎉</h2>
+                </div>
+                
+                <div class="upload-grid">
+                    <!-- Left: Upload Card -->
+                    <div class="upload-form-panel">
+                        <p class="subtitle">Upload a photo of your planted bottle and earn Eco Points.</p>
+                        
+                        <form id="proof-upload-form" onsubmit="handleUploadProof(event)">
+                            <input type="hidden" id="upload-bottle-id">
+                            
+                            <div class="form-group">
+                                <label>Upload Photo</label>
+                                <div id="drop-zone" class="file-drop-zone">
+                                    <span class="material-symbols-outlined upload-icon">cloud_upload</span>
+                                    <p class="drop-text">Click to upload or drag and drop</p>
+                                    <p class="drop-subtext">JPG, PNG (Max. 5MB)</p>
+                                    <input type="file" id="proof-file-input" accept="image/*" style="display: none;" required>
+                                    <div id="preview-container" style="display: none;">
+                                        <img id="image-preview" src="#" alt="Upload Preview">
+                                        <button type="button" id="remove-preview-btn" class="icon-btn danger-btn"><span class="material-symbols-outlined">delete</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="upload-notes">Add a Note (Optional)</label>
+                                <textarea id="upload-notes" rows="4" placeholder="How was your planting experience? E.g., 'Planted in my community garden.'"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block btn-lg">Submit & Earn Points</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Right: Reward Card -->
+                    <div class="points-reward-card">
+                        <div class="points-badge-box">
+                            <h5>You Will Earn</h5>
+                            <div class="points-value-large">
+                                <span>50</span>
+                                <span class="points-unit">Eco Points</span>
+                            </div>
+                        </div>
+                        
+                        <div class="workflow-info-card">
+                            <h4>What happens next?</h4>
+                            <ul class="workflow-list">
+                                <li>
+                                    <span class="step-num">1</span>
+                                    <p>We verify your photo.</p>
+                                </li>
+                                <li>
+                                    <span class="step-num">2</span>
+                                    <p>You earn Eco Points.</p>
+                                </li>
+                                <li>
+                                    <span class="step-num">3</span>
+                                    <p>Your plant is tracked.</p>
+                                </li>
+                                <li>
+                                    <span class="step-num">4</span>
+                                    <p>You make an impact!</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: USER DASHBOARD -->
+        <section id="page-user-dashboard" class="app-page">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar glassmorphic">
+                    <div class="sidebar-user">
+                        <div class="user-avatar" id="sidebar-avatar">U</div>
+                        <div class="user-meta">
+                            <h4 id="sidebar-fullname">User Fullname</h4>
+                            <p id="sidebar-role">Eco Planter</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="sidebar-menu">
+                        <li class="active" onclick="switchDashboardTab('overview')">
+                            <span class="material-symbols-outlined">dashboard</span>
+                            <span>Dashboard</span>
+                        </li>
+                        <li onclick="switchDashboardTab('bottles')">
+                            <span class="material-symbols-outlined">barcode_scanner</span>
+                            <span>My Bottles</span>
+                        </li>
+                        <li onclick="switchDashboardTab('plants')">
+                            <span class="material-symbols-outlined">nature</span>
+                            <span>My Plants</span>
+                        </li>
+                        <li onclick="navigateTo('rewards')">
+                            <span class="material-symbols-outlined">card_giftcard</span>
+                            <span>Rewards</span>
+                        </li>
+                        <li onclick="navigateTo('leaderboard')">
+                            <span class="material-symbols-outlined">leaderboard</span>
+                            <span>Leaderboard</span>
+                        </li>
+                        <li onclick="switchDashboardTab('profile')">
+                            <span class="material-symbols-outlined">person</span>
+                            <span>Profile</span>
+                        </li>
+                        <li onclick="handleLogout()">
+                            <span class="material-symbols-outlined text-danger">logout</span>
+                            <span class="text-danger">Logout</span>
+                        </li>
+                    </ul>
+                </aside>
+                
+                <!-- Main Dashboard Panels -->
+                <div class="dashboard-main-content">
+                    <!-- TAB 1: OVERVIEW -->
+                    <div id="dash-tab-overview" class="dashboard-tab-content active">
+                        <div class="dashboard-header">
+                            <div>
+                                <h2 class="dash-welcome">Welcome back, <span id="dash-user-name">Green Warrior</span>! 🍃</h2>
+                                <p class="dash-subtitle">Track your growth and eco achievements today.</p>
+                            </div>
+                            <div class="points-pill glassmorphic">
+                                <span class="material-symbols-outlined text-primary">eco</span>
+                                <span id="dash-points-display">560</span>
+                                <span class="points-label">Eco-Points</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Dashboard Cards -->
+                        <div class="dashboard-cards-grid">
+                            <div class="dash-stat-card glass-card">
+                                <div class="stat-header">
+                                    <span>Bottles Scanned</span>
+                                    <span class="material-symbols-outlined icon-box green">barcode_scanner</span>
+                                </div>
+                                <div class="stat-value" id="stat-scans">12</div>
+                                <div class="stat-desc">Unique codes scanned</div>
+                            </div>
+                            <div class="dash-stat-card glass-card">
+                                <div class="stat-header">
+                                    <span>Plants Grown</span>
+                                    <span class="material-symbols-outlined icon-box green">nature</span>
+                                </div>
+                                <div class="stat-value" id="stat-plants">8</div>
+                                <div class="stat-desc">Successfully verified plants</div>
+                            </div>
+                            <div class="dash-stat-card glass-card">
+                                <div class="stat-header">
+                                    <span>Plastic Saved</span>
+                                    <span class="material-symbols-outlined icon-box green">delete_sweep</span>
+                                </div>
+                                <div class="stat-value"><span id="stat-plastic">25</span> <span class="stat-unit">KG</span></div>
+                                <div class="stat-desc">PET plastic diverted</div>
+                            </div>
+                            <div class="dash-stat-card glass-card">
+                                <div class="stat-header">
+                                    <span>CO₂ Reduced</span>
+                                    <span class="material-symbols-outlined icon-box green">co2</span>
+                                </div>
+                                <div class="stat-value"><span id="stat-co2">18</span> <span class="stat-unit">KG</span></div>
+                                <div class="stat-desc">Carbon absorbed estimation</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Widgets Row -->
+                        <div class="dashboard-widgets-grid">
+                            <!-- Progress Circle Widget -->
+                            <div class="glass-card widget-card flex-center-col">
+                                <h4>My Progress</h4>
+                                <div class="progress-circle-container">
+                                    <svg class="progress-ring" width="160" height="160">
+                                        <circle class="progress-ring__circle-bg" stroke="rgba(0,0,0,0.05)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" />
+                                        <circle id="progress-circle-bar" class="progress-ring__circle" stroke="#2e7d32" stroke-dasharray="439.82" stroke-dashoffset="439.82" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" />
+                                    </svg>
+                                    <div class="progress-circle-value">80%</div>
+                                </div>
+                                <div class="progress-label-text">
+                                    <h5>Great Job!</h5>
+                                    <p>You're making a big impact.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Recent Activity Timeline -->
+                            <div class="glass-card widget-card">
+                                <h4>Recent Activity</h4>
+                                <ul class="activity-timeline" id="recent-activity-list">
+                                    <li>
+                                        <span class="timeline-dot success"></span>
+                                        <div class="timeline-info">
+                                            <h5>Scanned Bottle BOTTLE-001</h5>
+                                            <p>2 May 2026</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="timeline-dot success"></span>
+                                        <div class="timeline-info">
+                                            <h5>Uploaded Plant Photo</h5>
+                                            <p>28 Apr 2026</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="timeline-dot warning"></span>
+                                        <div class="timeline-info">
+                                            <h5>Redeemed Reward coupon</h5>
+                                            <p>25 Apr 2026</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <button class="btn btn-outline btn-block btn-sm" onclick="switchDashboardTab('bottles')">View All</button>
+                            </div>
+                            
+                            <!-- Plant Growth Timeline -->
+                            <div class="glass-card widget-card">
+                                <h4>Your Plants</h4>
+                                <div class="growth-timeline-widget">
+                                    <div class="timeline-img-row">
+                                        <img src="assets/plant_w1.png" alt="Week 1" class="grow-stage">
+                                        <img src="assets/plant_w2.png" alt="Week 2" class="grow-stage">
+                                        <img src="assets/plant_w3.png" alt="Week 3" class="grow-stage">
+                                    </div>
+                                    <div class="timeline-labels-row">
+                                        <span>Week 1</span>
+                                        <span>Week 2</span>
+                                        <span>Week 3</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-block btn-sm" onclick="switchDashboardTab('plants')">View All</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- TAB 2: MY BOTTLES -->
+                    <div id="dash-tab-bottles" class="dashboard-tab-content">
+                        <h2>My Scanned Bottles</h2>
+                        <p class="tab-subtitle">History of all Bio Bottles you have scanned.</p>
+                        <div class="table-container glass-card">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bottle QR</th>
+                                        <th>Plant Name</th>
+                                        <th>Type</th>
+                                        <th>Scan Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="my-scans-table-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- TAB 3: MY PLANTS -->
+                    <div id="dash-tab-plants" class="dashboard-tab-content">
+                        <h2>My Planted Bottles</h2>
+                        <p class="tab-subtitle">Verification status and notes on your planting uploads.</p>
+                        <div class="table-container glass-card">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Plant Photo</th>
+                                        <th>Species</th>
+                                        <th>Notes</th>
+                                        <th>Uploaded Date</th>
+                                        <th>Verification Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="my-uploads-table-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- TAB 4: PROFILE -->
+                    <div id="dash-tab-profile" class="dashboard-tab-content">
+                        <h2>Edit Profile</h2>
+                        <p class="tab-subtitle">Update your personal account credentials.</p>
+                        <div class="glass-card profile-settings-form">
+                            <form id="profile-update-form" onsubmit="handleUpdateProfile(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-name">Full Name</label>
+                                        <input type="text" id="profile-name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-email">Email Address</label>
+                                        <input type="email" id="profile-email" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-mobile">Mobile Number</label>
+                                        <input type="tel" id="profile-mobile">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-password">New Password (leave blank to keep current)</label>
+                                        <input type="password" id="profile-password" autocomplete="new-password">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: REWARDS PAGE -->
+        <section id="page-rewards" class="app-page">
+            <div class="rewards-container">
+                <div class="rewards-header-row">
+                    <div>
+                        <h2>Redeem Eco Rewards</h2>
+                        <p>Use your earned Eco Points to redeem coupons, plant trees, or buy eco-friendly products.</p>
+                    </div>
+                    <div class="points-pill large glassmorphic">
+                        <span class="material-symbols-outlined text-primary">eco</span>
+                        <span id="rewards-points-balance">560</span>
+                        <span class="points-label">Eco-Points Available</span>
+                    </div>
+                </div>
+                
+                <!-- Filter Tabs -->
+                <div class="rewards-filters">
+                    <button class="btn btn-outline active">All Rewards</button>
+                    <button class="btn btn-outline">Coupons</button>
+                    <button class="btn btn-outline">Products</button>
+                    <button class="btn btn-outline">Eco Initiatives</button>
+                </div>
+                
+                <!-- Rewards Cards Grid -->
+                <div class="rewards-grid" id="rewards-list-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 7: ADMIN DASHBOARD -->
+        <section id="page-admin-dashboard" class="app-page">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar glassmorphic">
+                    <div class="sidebar-user">
+                        <div class="user-avatar admin">A</div>
+                        <div class="user-meta">
+                            <h4>Admin Panel</h4>
+                            <p>Super Administrator</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="sidebar-menu">
+                        <li class="active" onclick="switchAdminTab('overview')">
+                            <span class="material-symbols-outlined">monitoring</span>
+                            <span>Overview</span>
+                        </li>
+                        <li onclick="switchAdminTab('users')">
+                            <span class="material-symbols-outlined">group</span>
+                            <span>Users</span>
+                        </li>
+                        <li onclick="switchAdminTab('uploads')">
+                            <span class="material-symbols-outlined">fact_check</span>
+                            <span>Upload Verification</span>
+                        </li>
+                        <li onclick="switchAdminTab('bottles')">
+                            <span class="material-symbols-outlined">barcode_reader</span>
+                            <span>Seed Bottles</span>
+                        </li>
+                        <li onclick="handleLogout()">
+                            <span class="material-symbols-outlined text-danger">logout</span>
+                            <span class="text-danger">Logout</span>
+                        </li>
+                    </ul>
+                </aside>
+                
+                <!-- Admin Contents -->
+                <div class="dashboard-main-content">
+                    <!-- TAB 1: OVERVIEW -->
+                    <div id="admin-tab-overview" class="admin-tab-content active">
+                        <h2>Analytics Overview</h2>
+                        <p class="dash-subtitle">Enterprise platform metrics and system state.</p>
+                        
+                        <!-- Cards -->
+                        <div class="dashboard-cards-grid">
+                            <div class="dash-stat-card glass-card">
+                                <div class="stat-header">
+                                    <span>Total Users</span>
+                                    <span class="material-symbols-outlined icon-box green">group</span>
+                                </div>
+                                <div class="stat-value" id="admin-stat-users">1,245</div>
+                                <div class="stat-desc">+15.3% growth this month</div>
+                            </div>
+                            <div class="dash-stat-card glass-card">
+                                <div class="stat-header">
+                                    <span>Total QR Scans</span>
+                                    <span class="material-symbols-outlined icon-box green">barcode_scanner</span>
+                                </div>
+                                <div class="stat-value" id="admin-stat-scans">12,345</div>
+                                <div class="stat-desc">+22.4% scans today</div>
+                            </div>
+                            <div class="dash-stat-card glass-card">
+                                <div class="stat-header">
+                                    <span>Total Plants Grown</span>
+                                    <span class="material-symbols-outlined icon-box green">nature_people</span>
+                                </div>
+                                <div class="stat-value" id="admin-stat-plants">8,765</div>
+                                <div class="stat-desc">+18.7% verified uploads</div>
+                            </div>
+                            <div class="dash-stat-card glass-card">
+                                <div class="stat-header">
+                                    <span>Total Plastic Saved</span>
+                                    <span class="material-symbols-outlined icon-box green">delete_sweep</span>
+                                </div>
+                                <div class="stat-value"><span id="admin-stat-plastic">256</span> <span class="stat-unit">KG</span></div>
+                                <div class="stat-desc">+30.1% diverted waste</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Charts & Tables Layout -->
+                        <div class="admin-grid-charts">
+                            <!-- Analytics Graph -->
+                            <div class="glass-card chart-card">
+                                <h4>Analytics Overview</h4>
+                                <div class="chart-wrapper">
+                                    <canvas id="admin-analytics-chart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <!-- Top Active Users -->
+                            <div class="glass-card list-card">
+                                <h4>Top Active Users</h4>
+                                <ul class="active-users-list" id="admin-top-users-list">
+                                    <!-- Dynamically filled -->
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Uploads Preview Table -->
+                        <div class="glass-card table-preview-card margin-top">
+                            <h4>Recent Plant Uploads</h4>
+                            <div class="table-container compact">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Planter</th>
+                                            <th>Seed Species</th>
+                                            <th>Uploaded Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-recent-uploads-body">
+                                        <!-- Dynamically filled -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- TAB 2: USERS LIST -->
+                    <div id="admin-tab-users" class="admin-tab-content">
+                        <h2>All Planter Accounts</h2>
+                        <p class="tab-subtitle">Management of registered accounts on the platform.</p>
+                        <div class="table-container glass-card">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>User ID</th>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>Mobile</th>
+                                        <th>Role</th>
+                                        <th>Eco Points</th>
+                                        <th>Joined At</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-table-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- TAB 3: UPLOAD VERIFICATION QUEUE -->
+                    <div id="admin-tab-uploads" class="admin-tab-content">
+                        <h2>Plant Photo Verifications</h2>
+                        <p class="tab-subtitle">Review submissions and click verify to award 50 Eco Points.</p>
+                        <div class="table-container glass-card">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Proof Image</th>
+                                        <th>User</th>
+                                        <th>Seed Species</th>
+                                        <th>Planter Notes</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-uploads-table-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: BOTTLES LIST -->
+                    <div id="admin-tab-bottles" class="admin-tab-content">
+                        <h2>Registered Seed Bottles</h2>
+                        <p class="tab-subtitle">Seed inventory registry configurations.</p>
+                        <div class="table-container glass-card">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bottle ID</th>
+                                        <th>QR Code</th>
+                                        <th>Plant Name</th>
+                                        <th>Plant Type</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-bottles-table-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 8: LEADERBOARD PAGE -->
+        <section id="page-leaderboard" class="app-page">
+            <div class="leaderboard-container">
+                <h2 class="section-title text-center">Eco Leaderboard</h2>
+                <p class="section-subtitle text-center">Top green warriors making a difference!</p>
+                
+                <div class="leaderboard-filters">
+                    <button class="btn btn-outline active">This Month</button>
+                    <button class="btn btn-outline">This Year</button>
+                    <button class="btn btn-outline">All Time</button>
+                </div>
+                
+                <!-- Podium Top 3 -->
+                <div class="podium-row">
+                    <!-- 2nd Place -->
+                    <div class="podium-item second">
+                        <div class="podium-avatar-wrapper">
+                            <div class="podium-avatar" id="podium-2-avatar">NV</div>
+                            <div class="podium-badge">2</div>
+                        </div>
+                        <h4 id="podium-2-name">Neha Verma</h4>
+                        <p class="podium-points"><span id="podium-2-points">480</span> Points</p>
+                    </div>
+                    
+                    <!-- 1st Place -->
+                    <div class="podium-item first">
+                        <div class="podium-avatar-wrapper">
+                            <div class="podium-avatar" id="podium-1-avatar">AS</div>
+                            <div class="podium-badge">1</div>
+                        </div>
+                        <h4 id="podium-1-name">Aarav Sharma</h4>
+                        <p class="podium-points"><span id="podium-1-points">560</span> Points</p>
+                    </div>
+                    
+                    <!-- 3rd Place -->
+                    <div class="podium-item third">
+                        <div class="podium-avatar-wrapper">
+                            <div class="podium-avatar" id="podium-3-avatar">RM</div>
+                            <div class="podium-badge">3</div>
+                        </div>
+                        <h4 id="podium-3-name">Rohan Mehta</h4>
+                        <p class="podium-points"><span id="podium-3-points">370</span> Points</p>
+                    </div>
+                </div>
+                
+                <!-- My Rank Card -->
+                <div id="my-rank-card" class="my-rank-indicator glass-card" style="display: none;">
+                    <div class="rank-badge">12</div>
+                    <div class="rank-user-info">
+                        <h4>You</h4>
+                        <p>Let's plant more to scale the ranking!</p>
+                    </div>
+                    <div class="rank-points">
+                        <span id="my-rank-points">560</span> Points
+                    </div>
+                </div>
+                
+                <!-- Leaderboard Table -->
+                <div class="table-container glass-card margin-top">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>User</th>
+                                <th>Eco Points</th>
+                                <th>Plants Grown</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- QR CODE SCANNER MODAL WINDOW (SIMULATOR) -->
+    <div id="qr-scanner-modal" class="modal-overlay">
+        <div class="modal-card glassmorphic animate-zoom">
+            <div class="modal-header">
+                <h3>QR Scanner (Real-time & Mock)</h3>
+                <button class="icon-btn close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="scanner-tabs" style="display:flex; gap:10px; margin-bottom:15px;">
+                    <button id="tab-realtime-scan" class="btn btn-outline btn-block active" style="padding:6px; font-size:12px; border-radius: 8px;" onclick="switchScannerMode('realtime')">Camera Scan</button>
+                    <button id="tab-mock-scan" class="btn btn-outline btn-block" style="padding:6px; font-size:12px; border-radius: 8px;" onclick="switchScannerMode('mock')">Mock Simulator</button>
+                </div>
+
+                <!-- 1. Real-time Scanner container -->
+                <div id="realtime-scanner-box">
+                    <div id="interactive-qr-reader" style="width: 100%; border-radius: 12px; overflow: hidden; background-color:#000;"></div>
+                    <p class="scanner-status" style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:8px;">Allow camera access when prompted.</p>
+                </div>
+
+                <!-- 2. Simulator box -->
+                <div id="mock-scanner-box" style="display: none;">
+                    <div class="camera-simulator-box">
+                        <div class="scanner-laser-line"></div>
+                        <span class="material-symbols-outlined scanner-placeholder-icon">qr_code_2</span>
+                        <p class="scanner-status">Looking for Bio Bottle QR Code...</p>
+                    </div>
+                    
+                    <div class="simulation-controls">
+                        <div class="form-group">
+                            <label for="simulation-qr-select">Simulate Bottle Scan:</label>
+                            <select id="simulation-qr-select" style="width: 100%; height: 40px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); padding: 0 12px; color: var(--text-main);">
+                                <option value="Project_0_5cj0rr7bvh">Project_0_5cj0rr7bvh - Neem Tree (AR)</option>
+                                <option value="BOTTLE-001">BOTTLE-001 - Neem Tree Seeds</option>
+                                <option value="BOTTLE-002">BOTTLE-002 - Tulsi Seeds</option>
+                                <option value="BOTTLE-003">BOTTLE-003 - Aloe Vera Seeds</option>
+                                <option value="BOTTLE-004">BOTTLE-004 - Lavender Seeds</option>
+                                <option value="INVALID">INVALID-QR - Unknown Bottle</option>
+                            </select>
+                        </div>
+                        
+                        <div class="auth-divider"><span>OR</span></div>
+                        
+                        <div class="form-group">
+                            <label for="custom-qr-input">Type QR Code Manually:</label>
+                            <input type="text" id="custom-qr-input" placeholder="e.g. BOTTLE-001" style="width: 100%; height: 40px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); padding: 0 12px; color: var(--text-main);">
+                        </div>
+                        
+                        <button id="simulate-scan-btn" class="btn btn-primary btn-block">Simulate Scan Complete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CENTER -->
+    <div id="toast-container" class="toast-wrapper"></div>
+
+    <!-- LOADING SCREEN OVERLAY -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loader-box">
+            <span class="material-symbols-outlined loader-spin">eco</span>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="material-symbols-outlined brand-icon">eco</span>
+                <h3>BIO BOTTLE</h3>
+            </div>
+            <p>&copy; 2026 BIO BOTTLE. Plant today, grow tomorrow. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Frontend Script Integrations -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/qr-scanner.js"></script>
+</body>
+</html>
