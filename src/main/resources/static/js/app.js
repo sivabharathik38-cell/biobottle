@@ -106,7 +106,11 @@ function navigateTo(pageId) {
     const navItems = document.querySelectorAll('.nav-item');
     navItems.forEach(item => {
         item.classList.remove('active');
-        if (item.getAttribute('data-page') === pageId) {
+        if (pageId === 'home') {
+            if (item.getAttribute('href') === '#home') {
+                item.classList.add('active');
+            }
+        } else if (item.getAttribute('data-page') === pageId) {
             item.classList.add('active');
         }
     });
@@ -146,6 +150,15 @@ function scrollToSection(sectionId) {
         const section = document.getElementById(sectionId);
         if (section) {
             section.scrollIntoView({ behavior: 'smooth' });
+            
+            // Highlight only the clicked section nav-item
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${sectionId}`) {
+                    item.classList.add('active');
+                }
+            });
         }
     }, 100);
 }
@@ -153,17 +166,20 @@ function scrollToSection(sectionId) {
 // 4. Authentication State Watcher
 function updateUIForAuthState() {
     const authContainer = document.getElementById('auth-status-container');
+    const mobileAuthContainer = document.getElementById('mobile-auth-status-container');
     const authRequiredElements = document.querySelectorAll('.auth-required');
     const adminElements = document.querySelectorAll('.admin-only');
 
     if (state.user) {
         // Authenticated layout
-        authContainer.innerHTML = `
+        const authHtml = `
             <div class="user-profile-badge" onclick="navigateTo('user-dashboard')">
                 <span class="user-badge-name">${state.user.fullname.split(' ')[0]}</span>
                 <span class="material-symbols-outlined">account_circle</span>
             </div>
         `;
+        if (authContainer) authContainer.innerHTML = authHtml;
+        if (mobileAuthContainer) mobileAuthContainer.innerHTML = authHtml;
         
         // Show auth required tabs
         authRequiredElements.forEach(el => el.style.display = 'block');
@@ -176,9 +192,11 @@ function updateUIForAuthState() {
         }
     } else {
         // Guest layout
-        authContainer.innerHTML = `
-            <button id="nav-login-btn" class="btn btn-outline" onclick="navigateTo('login-register')">Login</button>
+        const guestHtml = `
+            <button id="nav-login-btn" class="btn btn-outline btn-block" onclick="navigateTo('login-register')">Login</button>
         `;
+        if (authContainer) authContainer.innerHTML = guestHtml;
+        if (mobileAuthContainer) mobileAuthContainer.innerHTML = guestHtml;
         
         // Hide auth required tabs
         authRequiredElements.forEach(el => el.style.display = 'none');
@@ -255,8 +273,41 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const page = link.getAttribute('data-page');
             navigateTo(page);
+            
+            // Auto close mobile drawer on navigate
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks) {
+                navLinks.classList.remove('active');
+            }
         });
     });
+
+    // Handle links with direct onclick scroll behaviors
+    document.querySelectorAll('.nav-links a[onclick]').forEach(link => {
+        link.addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks) {
+                navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // Mobile Menu Toggle logic
+    const menuToggle = document.querySelector('.mobile-menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+    }
 
     // Parallax background details
     document.addEventListener('mousemove', (e) => {

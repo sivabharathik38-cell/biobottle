@@ -37,6 +37,15 @@
             <a href="#leaderboard" class="nav-item auth-required" data-page="leaderboard">Leaderboard</a>
             <a href="#dashboard" class="nav-item auth-required" data-page="user-dashboard">Dashboard</a>
             <a href="#admin" class="nav-item admin-only" data-page="admin-dashboard">Admin</a>
+            
+            <!-- Mobile Only Actions -->
+            <div class="mobile-only-nav-actions">
+                <div id="mobile-auth-status-container"></div>
+                <button id="mobile-nav-scan-btn" class="btn btn-primary btn-scan btn-block">
+                    <span class="material-symbols-outlined">qr_code_scanner</span>
+                    <span>Scan QR</span>
+                </button>
+            </div>
         </nav>
         <div class="header-actions">
             <!-- Theme Toggle -->
@@ -125,6 +134,45 @@
                         </div>
                         <h4>Eco Impact</h4>
                         <p>Helps remove plastic waste from landfills and actively contributes to local reforestation and tree-planting efforts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div id="how-it-works" class="section-container how-it-works-section">
+                <h3 class="section-title text-center">How It Works</h3>
+                <div class="cards-grid">
+                    <div class="glass-card hover-glow text-center" style="position: relative;">
+                        <div class="step-badge">1</div>
+                        <div class="card-icon-wrapper margin-auto">
+                            <span class="material-symbols-outlined card-icon">shopping_bag</span>
+                        </div>
+                        <h4>Get Bio Bottle</h4>
+                        <p>Purchase a Bio Bottle containing premium seeds at the bottom.</p>
+                    </div>
+                    <div class="glass-card hover-glow text-center" style="position: relative;">
+                        <div class="step-badge">2</div>
+                        <div class="card-icon-wrapper margin-auto">
+                            <span class="material-symbols-outlined card-icon">qr_code_scanner</span>
+                        </div>
+                        <h4>Scan QR Code</h4>
+                        <p>Scan the QR code to learn about the species and register your bottle.</p>
+                    </div>
+                    <div class="glass-card hover-glow text-center" style="position: relative;">
+                        <div class="step-badge">3</div>
+                        <div class="card-icon-wrapper margin-auto">
+                            <span class="material-symbols-outlined card-icon">volunteer_activism</span>
+                        </div>
+                        <h4>Plant the Bottle</h4>
+                        <p>Plant the entire biodegradable bottle in soil and water regularly.</p>
+                    </div>
+                    <div class="glass-card hover-glow text-center" style="position: relative;">
+                        <div class="step-badge">4</div>
+                        <div class="card-icon-wrapper margin-auto">
+                            <span class="material-symbols-outlined card-icon">card_giftcard</span>
+                        </div>
+                        <h4>Earn Rewards</h4>
+                        <p>Upload growth updates to earn Eco Points and claim rewards.</p>
                     </div>
                 </div>
             </div>

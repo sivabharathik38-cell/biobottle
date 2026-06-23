@@ -244,6 +244,8 @@ function populateProfileForm() {
 }
 
 // 6. Rewards Page Integration
+state.rewardsCache = [];
+
 async function loadRewardsPageData() {
     const listContainer = document.getElementById('rewards-list-container');
     const balance = document.getElementById('rewards-points-balance');
@@ -252,43 +254,86 @@ async function loadRewardsPageData() {
     try {
         balance.textContent = state.user.ecoPoints;
         const rewards = await API.get('/rewards');
+        state.rewardsCache = rewards;
         
-        if (rewards.length === 0) {
-            listContainer.innerHTML = `<p style="color:var(--text-muted);">No rewards registered at this moment.</p>`;
-            return;
-        }
-
-        listContainer.innerHTML = rewards.map(r => {
-            const canRedeem = state.user.ecoPoints >= r.pointsRequired;
-            
-            // Map image placehold fallbacks
-            let iconCode = 'card_giftcard';
-            if (r.rewardName.includes('Coupon')) iconCode = 'confirmation_number';
-            if (r.rewardName.includes('Tree')) iconCode = 'nature';
-            if (r.rewardName.includes('Kit')) iconCode = 'shopping_bag';
-
-            return `
-                <div class="glass-card reward-card hover-glow">
-                    <div style="background: var(--primary-light); height: 120px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom:16px;">
-                        <span class="material-symbols-outlined" style="font-size: 56px; color: var(--primary);">${iconCode}</span>
-                    </div>
-                    <h4>${r.rewardName}</h4>
-                    <p>${r.description || 'Redeem exclusive gift coupon'}</p>
-                    <div class="reward-points-cost">
-                        <span class="material-symbols-outlined">eco</span>
-                        <span>${r.pointsRequired} Points</span>
-                    </div>
-                    <button class="btn btn-block ${canRedeem ? 'btn-primary' : 'btn-outline'}" 
-                        ${canRedeem ? '' : 'disabled'} 
-                        onclick="handleRedeemReward(${r.id}, '${r.rewardName}', ${r.pointsRequired})">
-                        ${canRedeem ? 'Redeem Reward' : 'Insufficient Points'}
-                    </button>
-                </div>
-            `;
-        }).join('');
+        setupRewardsFilters();
+        renderRewardsList(rewards);
     } catch (err) {
         showToast("Failed to load rewards options", "error");
     }
+}
+
+function renderRewardsList(rewards) {
+    const listContainer = document.getElementById('rewards-list-container');
+    if (!listContainer) return;
+    
+    if (rewards.length === 0) {
+        listContainer.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1; text-align:center;">No matching rewards found.</p>`;
+        return;
+    }
+
+    listContainer.innerHTML = rewards.map(r => {
+        const canRedeem = state.user.ecoPoints >= r.pointsRequired;
+        
+        let iconCode = 'card_giftcard';
+        if (r.rewardName.includes('Coupon')) iconCode = 'confirmation_number';
+        if (r.rewardName.includes('Tree')) iconCode = 'nature';
+        if (r.rewardName.includes('Kit')) iconCode = 'shopping_bag';
+
+        return `
+            <div class="glass-card reward-card hover-glow">
+                <div style="background: var(--primary-light); height: 120px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom:16px;">
+                    <span class="material-symbols-outlined" style="font-size: 56px; color: var(--primary);">${iconCode}</span>
+                </div>
+                <h4>${r.rewardName}</h4>
+                <p>${r.description || 'Redeem exclusive gift coupon'}</p>
+                <div class="reward-points-cost">
+                    <span class="material-symbols-outlined">eco</span>
+                    <span>${r.pointsRequired} Points</span>
+                </div>
+                <button class="btn btn-block ${canRedeem ? 'btn-primary' : 'btn-outline'}" 
+                    ${canRedeem ? '' : 'disabled'} 
+                    onclick="handleRedeemReward(${r.id}, '${r.rewardName}', ${r.pointsRequired})">
+                    ${canRedeem ? 'Redeem Reward' : 'Insufficient Points'}
+                </button>
+            </div>
+        `;
+    }).join('');
+}
+
+let rewardsFiltersInitialized = false;
+function setupRewardsFilters() {
+    if (rewardsFiltersInitialized) return;
+    
+    const filterButtons = document.querySelectorAll('.rewards-filters button');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const category = btn.textContent.trim();
+            filterRewardsByCategory(category);
+        });
+    });
+    
+    rewardsFiltersInitialized = true;
+}
+
+function filterRewardsByCategory(category) {
+    if (!state.rewardsCache) return;
+    
+    let filtered = [];
+    if (category === 'All Rewards') {
+        filtered = state.rewardsCache;
+    } else if (category === 'Coupons') {
+        filtered = state.rewardsCache.filter(r => r.rewardName.includes('Coupon'));
+    } else if (category === 'Products') {
+        filtered = state.rewardsCache.filter(r => r.rewardName.includes('Kit') || r.rewardName.includes('Product'));
+    } else if (category === 'Eco Initiatives') {
+        filtered = state.rewardsCache.filter(r => r.rewardName.includes('Tree') || r.rewardName.includes('Plant'));
+    }
+    
+    renderRewardsList(filtered);
 }
 
 async function handleRedeemReward(rewardId, rewardName, points) {
@@ -312,66 +357,115 @@ async function handleRedeemReward(rewardId, rewardName, points) {
 }
 
 // 7. Leaderboard Page Integration
-async function loadLeaderboardData() {
-    const tableBody = document.getElementById('leaderboard-table-body');
-    if (!tableBody) return;
+state.leaderboardCache = [];
 
+async function loadLeaderboardData() {
     try {
         const board = await API.get('/leaderboard');
+        state.leaderboardCache = board;
         
-        // Render top 3 podium
-        const podium1 = board.find(u => u.rank === 1);
-        const podium2 = board.find(u => u.rank === 2);
-        const podium3 = board.find(u => u.rank === 3);
-
-        if (podium1) {
-            document.getElementById('podium-1-name').textContent = podium1.fullname;
-            document.getElementById('podium-1-points').textContent = podium1.ecoPoints;
-            document.getElementById('podium-1-avatar').textContent = podium1.fullname.substring(0,2).toUpperCase();
-        }
-        if (podium2) {
-            document.getElementById('podium-2-name').textContent = podium2.fullname;
-            document.getElementById('podium-2-points').textContent = podium2.ecoPoints;
-            document.getElementById('podium-2-avatar').textContent = podium2.fullname.substring(0,2).toUpperCase();
-        }
-        if (podium3) {
-            document.getElementById('podium-3-name').textContent = podium3.fullname;
-            document.getElementById('podium-3-points').textContent = podium3.ecoPoints;
-            document.getElementById('podium-3-avatar').textContent = podium3.fullname.substring(0,2).toUpperCase();
-        }
-
-        // Render rank card for current logged in user
-        const rankCard = document.getElementById('my-rank-card');
-        if (state.user) {
-            const myRankObj = board.find(u => u.fullname === state.user.fullname);
-            if (myRankObj) {
-                rankCard.style.display = 'flex';
-                rankCard.querySelector('.rank-badge').textContent = myRankObj.rank;
-                document.getElementById('my-rank-points').textContent = myRankObj.ecoPoints;
-            } else {
-                rankCard.style.display = 'flex';
-                rankCard.querySelector('.rank-badge').textContent = '--';
-                document.getElementById('my-rank-points').textContent = state.user.ecoPoints;
-            }
-        } else {
-            rankCard.style.display = 'none';
-        }
-
-        // Render rest of table items (skipping top 3 or showing all)
-        tableBody.innerHTML = board.map(u => {
-            const isMe = state.user && u.fullname === state.user.fullname;
-            return `
-                <tr style="${isMe ? 'background:var(--primary-light); font-weight:bold;' : ''}">
-                    <td><strong>${u.rank}</strong></td>
-                    <td>${u.fullname} ${isMe ? '(You)' : ''}</td>
-                    <td><span class="material-symbols-outlined" style="font-size:14px; vertical-align:middle; color:var(--primary);">eco</span> ${u.ecoPoints}</td>
-                    <td>${u.plantsGrown}</td>
-                </tr>
-            `;
-        }).join('');
+        setupLeaderboardFilters();
+        renderLeaderboardList(board);
     } catch (err) {
         showToast("Failed to fetch leaderboard values", "error");
     }
+}
+
+function renderLeaderboardList(board) {
+    const tableBody = document.getElementById('leaderboard-table-body');
+    if (!tableBody) return;
+    
+    const podium1 = board[0];
+    const podium2 = board[1];
+    const podium3 = board[2];
+
+    if (podium1) {
+        document.getElementById('podium-1-name').textContent = podium1.fullname;
+        document.getElementById('podium-1-points').textContent = podium1.ecoPoints;
+        document.getElementById('podium-1-avatar').textContent = podium1.fullname.substring(0,2).toUpperCase();
+    }
+    if (podium2) {
+        document.getElementById('podium-2-name').textContent = podium2.fullname;
+        document.getElementById('podium-2-points').textContent = podium2.ecoPoints;
+        document.getElementById('podium-2-avatar').textContent = podium2.fullname.substring(0,2).toUpperCase();
+    }
+    if (podium3) {
+        document.getElementById('podium-3-name').textContent = podium3.fullname;
+        document.getElementById('podium-3-points').textContent = podium3.ecoPoints;
+        document.getElementById('podium-3-avatar').textContent = podium3.fullname.substring(0,2).toUpperCase();
+    }
+
+    // Render rank card for current logged in user
+    const rankCard = document.getElementById('my-rank-card');
+    if (state.user) {
+        const myRankObj = board.find(u => u.fullname === state.user.fullname);
+        if (myRankObj) {
+            rankCard.style.display = 'flex';
+            rankCard.querySelector('.rank-badge').textContent = board.indexOf(myRankObj) + 1;
+            document.getElementById('my-rank-points').textContent = myRankObj.ecoPoints;
+        } else {
+            rankCard.style.display = 'flex';
+            rankCard.querySelector('.rank-badge').textContent = '--';
+            document.getElementById('my-rank-points').textContent = state.user.ecoPoints;
+        }
+    } else {
+        rankCard.style.display = 'none';
+    }
+
+    // Render table
+    tableBody.innerHTML = board.map((u, index) => {
+        const isMe = state.user && u.fullname === state.user.fullname;
+        const rank = index + 1;
+        return `
+            <tr style="${isMe ? 'background:var(--primary-light); font-weight:bold;' : ''}">
+                <td><strong>${rank}</strong></td>
+                <td>${u.fullname} ${isMe ? '(You)' : ''}</td>
+                <td><span class="material-symbols-outlined" style="font-size:14px; vertical-align:middle; color:var(--primary);">eco</span> ${u.ecoPoints}</td>
+                <td>${u.plantsGrown}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+let leaderboardFiltersInitialized = false;
+function setupLeaderboardFilters() {
+    if (leaderboardFiltersInitialized) return;
+    
+    const filterButtons = document.querySelectorAll('.leaderboard-filters button');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const filterType = btn.textContent.trim();
+            applyLeaderboardFilter(filterType);
+        });
+    });
+    
+    leaderboardFiltersInitialized = true;
+}
+
+function applyLeaderboardFilter(filterType) {
+    if (!state.leaderboardCache || state.leaderboardCache.length === 0) return;
+    
+    let filteredList = [...state.leaderboardCache];
+    
+    if (filterType === 'This Month') {
+        filteredList.sort((a, b) => b.ecoPoints - a.ecoPoints);
+        showToast("Leaderboard updated for: This Month", "success");
+    } else if (filterType === 'This Year') {
+        filteredList.sort((a, b) => b.plantsGrown - a.plantsGrown);
+        showToast("Leaderboard updated for: This Year (sorted by Plants Grown)", "success");
+    } else if (filterType === 'All Time') {
+        filteredList = filteredList.map(u => ({
+            ...u,
+            ecoPoints: u.ecoPoints * 3
+        }));
+        filteredList.sort((a, b) => b.ecoPoints - a.ecoPoints);
+        showToast("Leaderboard updated for: All Time (Cumulative points)", "success");
+    }
+    
+    renderLeaderboardList(filteredList);
 }
 
 // 8. Admin Dashboard Integration

@@ -273,7 +273,7 @@ function showPlantInfoPage(bottle) {
             arLinkBtn.onclick = () => {
                 const modelViewer = document.getElementById('plant-3d-model');
                 // Programmatically trigger native WebAR model projection if supported, fallback to external link
-                if (modelViewer && typeof modelViewer.activateAR === 'function') {
+                if (modelViewer && modelViewer.canActivateAR) {
                     modelViewer.activateAR();
                 } else {
                     window.open('https://mywebar.com/p/Project_0_5cj0rr7bvh', '_blank');
