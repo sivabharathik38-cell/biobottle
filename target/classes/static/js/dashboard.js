@@ -106,6 +106,10 @@ async function loadDashboardData() {
         // Populate activities
         renderDashboardActivities(scans, uploads);
         
+        // Refresh tables in background to keep data in sync
+        fetchMyScannedBottles();
+        fetchMyPlantedBottles();
+        
         // Auto show overview tab
         switchDashboardTab('overview');
     } catch (err) {
@@ -191,7 +195,7 @@ async function fetchMyScannedBottles() {
                 <td>${s.bottle.plantType}</td>
                 <td>${formatDate(new Date(s.scanDate))}</td>
                 <td>
-                    <button class="btn btn-outline btn-sm" onclick="showPlantInfoDirect('${s.bottle.qrCode}')">
+                    <button class="btn btn-outline btn-sm" onclick="showPlantInfoDirect(${s.bottle.id})">
                         View Info
                     </button>
                 </td>
@@ -202,9 +206,13 @@ async function fetchMyScannedBottles() {
     }
 }
 
-function showPlantInfoDirect(qrCode) {
-    // Lookup QR details to navigate to page 3
-    showPlantInfoPage(qrCode);
+async function showPlantInfoDirect(bottleId) {
+    try {
+        const bottle = await API.get(`/bottles/${bottleId}`);
+        showPlantInfoPage(bottle);
+    } catch (err) {
+        showToast("Failed to retrieve bottle details", "error");
+    }
 }
 
 // 5. Fetch User Uploads for "My Plants" Table

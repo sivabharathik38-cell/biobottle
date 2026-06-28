@@ -120,6 +120,22 @@ function initHtml5Qrcode() {
     // Reset container HTML
     interactiveReader.innerHTML = "";
 
+    // Check if camera API is available (only available on localhost or HTTPS)
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        interactiveReader.innerHTML = `
+            <div style="padding: 20px; text-align: center; color: #ff6b6b; background: rgba(255, 107, 107, 0.1); border-radius: 12px; border: 1px solid rgba(255, 107, 107, 0.2);">
+                <p style="margin-bottom: 12px; font-weight: bold;">Camera Access Restricted</p>
+                <p style="font-size: 13px; line-height: 1.5; margin-bottom: 16px;">
+                    Mobile browsers require a secure HTTPS connection to access the camera.
+                </p>
+                <button class="btn btn-secondary" onclick="switchScannerMode('mock')" style="margin: 0 auto; display: block;">
+                    Use Mock Simulator
+                </button>
+            </div>
+        `;
+        return;
+    }
+
     // Create standard Html5QrcodeScanner as requested
     html5QrcodeScanner = new Html5QrcodeScanner(
         "interactive-qr-reader",
@@ -192,9 +208,9 @@ simulateScanBtn?.addEventListener('click', async () => {
     }
 });
 
-// 5. Render Plant Info details & 3D AR Model (Page 3)
 function showPlantInfoPage(bottle) {
     state.currentScannedBottle = bottle;
+    const plantName = bottle.plantName.toLowerCase();
 
     // Populate plant specifics in UI text
     document.getElementById('plant-name-heading').textContent = bottle.plantName;
@@ -204,13 +220,9 @@ function showPlantInfoPage(bottle) {
     // Update <model-viewer> 3D model path dynamically
     const modelViewer = document.getElementById('plant-3d-model');
     if (modelViewer) {
-        const plantName = bottle.plantName.toLowerCase();
-        
-        // Load Khronos Group GLB models dynamically
         let modelUrl = "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DiffuseTransmissionPlant/glTF-Binary/DiffuseTransmissionPlant.glb";
-        
-        if (plantName.includes('neem')) {
-            // Diffuse Transmission Plant GLB for realistic green tree foliage representation
+        if (plantName.includes('neem') || plantName.includes('butter') || plantName.includes('bean')) {
+            // Original green tree plant representation
             modelUrl = "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DiffuseTransmissionPlant/glTF-Binary/DiffuseTransmissionPlant.glb";
         } else if (plantName.includes('lavender')) {
             // Sunflower GLB as the floral representation
@@ -224,17 +236,16 @@ function showPlantInfoPage(bottle) {
     }
 
     // Smart plant meta-data mapping based on species name
-    const plantName = bottle.plantName.toLowerCase();
     let growthTime = '4 - 6 Months';
     let waterNeed = 'Moderate';
     let sunlight = 'Full Sunlight';
     let season = 'All Season';
     
-    if (plantName.includes('neem')) {
-        growthTime = '4 - 6 Months';
+    if (plantName.includes('neem') || plantName.includes('butter') || plantName.includes('bean')) {
+        growthTime = '2 - 3 Months';
         waterNeed = 'Moderate';
         sunlight = 'Full Sunlight';
-        season = 'All Season';
+        season = 'Spring / Summer';
     } else if (plantName.includes('tulsi') || plantName.includes('basil')) {
         growthTime = '2 - 3 Months';
         waterNeed = 'Daily watering';

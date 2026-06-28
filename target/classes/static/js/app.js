@@ -36,10 +36,10 @@ const API = {
         try {
             const response = await fetch(url, config);
             
-            // Check unauthorized session expiration
-            if (response.status === 401) {
+            // Check unauthorized session expiration or forbidden access
+            if (response.status === 401 || response.status === 403) {
                 handleLogout();
-                showToast("Session expired. Please login again.", "warning");
+                showToast("Session expired or invalid. Please login again.", "warning");
                 throw new Error("Unauthorized");
             }
             

@@ -22,11 +22,11 @@ INSERT INTO users (id, fullname, email, mobile, password, role, eco_points, crea
 
 -- Insert Bottles with Seed QR codes
 INSERT INTO bottles (id, qr_code, plant_name, plant_type, description) VALUES 
-(1, 'BOTTLE-001', 'Neem Tree', 'Medicinal / Air Purifying', 'Neem is a fast-growing evergreen tree known for its exceptional medicinal and air-purifying qualities. Every part of the tree has health benefits and acts as a natural pesticide.'),
+(1, 'BOTTLE-001', 'Butter Beans', 'Legume / Nutritious', 'Butter Beans (Lima Beans) are a highly nutritious legume known for their creamy texture and rich protein content. They are easy to grow and contribute nitrogen to the soil, making them an excellent eco-friendly crop.'),
 (2, 'BOTTLE-002', 'Tulsi (Holy Basil)', 'Medicinal / Herb', 'Tulsi is a sacred herbal plant in India, highly regarded for its stress-relieving properties, immune system support, and soothing tea infusions.'),
 (3, 'BOTTLE-003', 'Aloe Vera', 'Succulent / Skincare', 'Aloe Vera is a succulent plant species known for its thick, fleshy green leaves containing a soothing gel widely used in skincare, cosmetics, and health supplements.'),
 (4, 'BOTTLE-004', 'Lavender', 'Aromatic / Flowering', 'Lavender is a highly popular aromatic flowering herb celebrated for its calming aroma, beautiful violet blooms, and essential oil extracts.'),
-(5, 'Project_0_5cj0rr7bvh', 'Neem Tree (AR)', 'Medicinal / AR Enhanced', 'Scan this bottle to load the live Augmented Reality plant. Use your camera to project the interactive 3D model in your physical room.');
+(5, 'Project_0_5cj0rr7bvh', 'Butter Beans (AR)', 'Legume / AR Enhanced', 'Scan this bottle to load the live Augmented Reality plant. Use your camera to project the interactive 3D model in your physical room.');
 
 -- Insert Rewards
 INSERT INTO rewards (id, reward_name, points_required, description, image_url) VALUES 
@@ -44,9 +44,9 @@ INSERT INTO scans (id, user_id, bottle_id, scan_date) VALUES
 
 -- Insert Initial Uploads for verification test
 INSERT INTO plant_uploads (id, user_id, bottle_id, image_url, notes, status, uploaded_at) VALUES 
-(1, 2, 1, '/uploads/proof_neem.jpg', 'Planted Neem in my backyard. Soil is moist and watered properly!', 'VERIFIED', DATEADD('DAY', -8, CURRENT_TIMESTAMP)),
+(1, 2, 1, '/uploads/proof_neem.jpg', 'Planted Butter Beans in my backyard. Soil is moist and watered properly!', 'VERIFIED', DATEADD('DAY', -8, CURRENT_TIMESTAMP)),
 (2, 2, 2, '/uploads/proof_tulsi.jpg', 'My Tulsi has started sprouting! Watering twice a day.', 'PENDING', DATEADD('DAY', -2, CURRENT_TIMESTAMP)),
-(3, 3, 1, '/uploads/proof_neem2.jpg', 'Planted in community park.', 'VERIFIED', DATEADD('DAY', -6, CURRENT_TIMESTAMP));
+(3, 3, 1, '/uploads/proof_neem2.jpg', 'Planted Butter Beans in community park.', 'VERIFIED', DATEADD('DAY', -6, CURRENT_TIMESTAMP));
 
 -- Insert Reward Redemptions
 INSERT INTO reward_redemptions (id, user_id, reward_id, redeemed_at) VALUES 
